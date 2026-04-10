@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Offer - Coded Solve</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .letter-container {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .letter-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 50px 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+        }
+
+        .company-branding {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .company-tagline {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 18px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .letter-body {
+            padding: 60px;
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .date-line {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .recipient {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .greeting {
+            font-size: 16px;
+            margin: 30px 0;
+            color: #475569;
+        }
+
+        .content-paragraph {
+            margin-bottom: 24px;
+            font-size: 15px;
+            color: #475569;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-left: 4px solid #6366f1;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .role-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .salary-highlight {
+            color: #059669;
+            font-size: 24px;
+        }
+
+        .terms-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .terms-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terms-list {
+            list-style: none;
+        }
+
+        .terms-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 15px;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .terms-list li:last-child {
+            border-bottom: none;
+        }
+
+        .terms-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #6366f1;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .cta-section {
+            margin-top: 40px;
+            text-align: center;
+            padding: 40px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .cta-text {
+            font-size: 16px;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .signature-section {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .signature-block {
+            text-align: left;
+        }
+
+        .signature-line {
+            width: 200px;
+            border-bottom: 2px solid #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .signature-name {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 16px;
+        }
+
+        .signature-title {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .letter-footer {
+            background: #f8fafc;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-contact {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .letter-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .cta-button {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .letter-header, .letter-body, .letter-footer {
+                padding: 30px;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="letter-container">
+        <header class="letter-header">
+            <div class="company-branding">
+                <div class="logo-icon">&lt;/&gt;</div>
+                <div>
+                    <div class="company-name">Coded Solve</div>
+                    <div class="company-tagline">Engineering Tomorrow's Solutions</div>
+                </div>
+            </div>
+            <div class="offer-badge">Official Offer Letter</div>
+            <h1 class="header-title">We're Excited<br>to Have You Join Us</h1>
+            <p class="header-subtitle">Sales Development Representative Position</p>
+        </header>
+
+        <main class="letter-body">
+            <div class="date-line">April 10, 2026</div>
+
+            <div class="recipient">Muhammad Waqas</div>
+            <div style="color: #64748b; font-size: 14px;">Candidate</div>
+
+            <p class="greeting">Dear Muhammad,</p>
+
+            <p class="content-paragraph">
+                On behalf of the entire team at <strong>Coded Solve</strong>, I am delighted to extend to you this formal offer of employment. We were thoroughly impressed by your background, enthusiasm, and the potential you demonstrated during our interview process. We believe you will be a valuable addition to our growing sales organization.
+            </p>
+
+            <div class="highlight-box">
+                <div class="role-title">Sales Development Representative</div>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Annual Salary</span>
+                        <span class="detail-value salary-highlight">PKR 180,000</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Probation Period</span>
+                        <span class="detail-value">3 Months</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Employment Type</span>
+                        <span class="detail-value">Full-Time</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Department</span>
+                        <span class="detail-value">Sales & Business Development</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="content-paragraph">
+                This role will be pivotal in driving our growth strategy. As a Sales Development Representative, you will be at the forefront of our customer acquisition efforts, identifying new business opportunities, qualifying leads, and building the foundation for lasting client relationships.
+            </p>
+
+            <div class="terms-section">
+                <div class="terms-title">
+                    <span>📋</span> Key Terms & Conditions
+                </div>
+                <ul class="terms-list">
+                    <li><strong>Probation Period:</strong> 3 months from your start date, during which performance will be evaluated for confirmation</li>
+                    <li><strong>Working Hours:</strong> Standard business hours with flexibility for remote work arrangements</li>
+                    <li><strong>Benefits:</strong> Health insurance, paid time off, and professional development opportunities available upon confirmation</li>
+                    <li><strong>Performance Review:</strong> Salary and role evaluation upon successful completion of probation period</li>
+                    <li><strong>Start Date:</strong> To be mutually agreed upon acceptance of this offer</li>
+                </ul>
+            </div>
+
+            <div class="cta-section">
+                <p class="cta-text">Please confirm your acceptance of this offer by signing and returning this letter by <strong>April 17, 2026</strong>.</p>
+                <a href="#" class="cta-button">Accept Offer</a>
+            </div>
+
+            <p class="content-paragraph" style="margin-top: 30px;">
+                We are excited about the possibility of you joining our team and contributing to our mission of delivering exceptional technology solutions. If you have any questions regarding this offer, please don't hesitate to reach out.
+            </p>
+
+            <p class="content-paragraph">
+                Welcome to Coded Solve!
+            </p>
+
+            <div class="signature-section">
+                <div class="signature-block">
+                    <div class="signature-line"></div>
+                    <div class="signature-name">Hiring Manager</div>
+                    <div class="signature-title">Director of Sales, Coded Solve</div>
+                </div>
+                <div style="text-align: right; color: #64748b; font-size: 13px;">
+                    <em>This offer is confidential and intended solely for the named recipient.</em>
+                </div>
+            </div>
+        </main>
+
+        <footer class="letter-footer">
+            <div class="footer-contact">
+                <div class="footer-item">
+                    <span>📧</span> careers@codedsolve.com
+                </div>
+                <div class="footer-item">
+                    <span>🌐</span> www.codedsolve.com
+                </div>
+                <div class="footer-item">
+                    <span>📍</span> Tech District, Innovation Hub
+                </div>
+            </div>
+            <div>© 2026 Coded Solve. All rights reserved.</div>
+        </footer>
+    </div>
+</body>
+</html>
